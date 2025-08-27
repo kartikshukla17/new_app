@@ -1,0 +1,457 @@
+/* Stylesheet for Comparing Quantities app */
+/* General Body Styles */
+body {
+    margin: 0;
+    font-family: sans-serif;
+    color: white;
+    background-image: url('assets/Background.png');
+    background-size: cover;
+    background-position: center;
+}
+
+/*
+ * Ensure the document and body take up the full viewport.  The
+ * application container is centred via flexbox on the root div.
+ */
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/*
+ * Root wrapper for the React app.  It fills the viewport and
+ * acts as the positioning context for the scaled application
+ * container.  We avoid using flexbox here because the app
+ * container itself handles centering via an inline transform
+ * computed in JavaScript.  This ensures the container can be
+ * translated precisely based on the current viewport size and
+ * scaling factor.
+ */
+#root {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+   
+}
+
+/*
+ * The fixed‑size container that holds the entire UI.  Its width
+ * and height are set programmatically via inline styles in
+ * ``app.js``.  Position relative enables absolute positioning of
+ * descendants if required in future animations.
+ */
+#app-container {
+    /* The main app container is absolutely positioned within the
+     * root element so that translations applied via the inline
+     * transform move the container relative to the viewport.  It
+     * retains a fixed design width and height; scaling and
+     * centering are handled in JavaScript by adjusting the
+     * transform. */
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+}
+
+/*
+ * Each page in the React version of the app is rendered one at a
+ * time into a fixed‑size container.  Remove the ``display: none``
+ * default used in the static version and always use flex layout so
+ * content is centred correctly.  Width and height are set to
+ * ``100%`` so pages fill the 1920×1080 design container.
+ */
+.page {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* The ``active`` class is no longer used because React renders
+ * only one page at a time.  Kept here for backwards compatibility. */
+.page.active {
+    display: flex;
+}
+
+/* --- Page 1: Start Screen Styles --- */
+#page1 {
+    background-color: #1a1a1a; /* Dark charcoal */
+}
+
+.start-screen-container {
+    padding: 2rem;
+}
+
+.start-screen-container h1 {
+    color: #f3a953; /* Orange color */
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.start-screen-container p {
+    font-size: 1.5rem;
+    margin: 1rem 0;
+}
+
+.start-button {
+    background: linear-gradient(to bottom, #f3a953, #e57c21);
+    color: black;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 50px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 2rem;
+}
+
+
+
+.question-screen-container {
+    width: 90%;
+    max-width: 1200px;
+    height: 90%;
+    max-height: 800px;
+    background-color: rgba(14, 27, 48, 0.9); /* Dark blue overlay */
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.top-bar {
+    text-align: center;
+    color: #f3a953; /* Orange color */
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.main-content {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px 0;
+}
+
+.question-box {
+    flex-basis: 50%;
+    padding: 20px;
+}
+
+.question-text {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.main-question {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-top: 3rem;
+}
+
+.options-box {
+    flex-basis: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.options-box > p {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.option-button {
+    width: 80%;
+    padding: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    background-color: #1e3a6b;
+    border: 2px solid #3c65a8;
+    color: white;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 1rem;
+}
+
+.nav-arrow {
+    background-color: #3e3e3e;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+
+.info-reveal-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    height: 100%;
+    padding: 2rem;
+}
+
+.info-header {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #f3a953; /* Warm Orange */
+    margin-bottom: 1rem;
+}
+
+.bus-cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin: 2rem 0;
+}
+
+.bus-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.bus-card img {
+    max-width: 250px;
+}
+
+.caption-blue {
+    color: #5dadec; /* Cyan-blue */
+    font-size: 1.2rem;
+}
+
+.caption-yellow-green {
+    color: #bde452; /* Yellow-green */
+    font-size: 1.2rem;
+}
+
+.concept-sentence {
+    font-size: 1.5rem;
+    margin: 2rem 0;
+}
+
+.next-button {
+    background: linear-gradient(to bottom, #f3a953, #e57c21);
+    color: black;
+    border: none;
+    border-radius: 50px; /* Pill shape */
+    padding: 15px 80px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+
+.fill-bus-container {
+    width: 90%;
+    max-width: 1200px;
+    height: 90%;
+    max-height: 800px;
+    background-color: rgba(14, 27, 48, 0.9); /* Dark blue overlay */
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.fill-bus-header {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #f3a953;
+    margin-bottom: 1rem;
+}
+
+.panels-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex: 1;
+}
+
+.panel-left, .panel-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.panel-header-chip {
+    background-color: #1e3a6b;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.bus-graphic-large, .bus-graphic-small {
+    max-width: 250px;
+    object-fit: contain;
+}
+
+.bus-result-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.standing-label {
+    font-size: 1.2rem;
+    color: #bde452;
+}
+
+.bus-and-roster-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem; /* Adjust the space between the bus and roster if needed */
+}
+.roster-column img {
+    max-width: 300px;
+}
+
+.action-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.fill-bus-button {
+    background: linear-gradient(to bottom, #5dadec, #3798e6);
+    color: black;
+    border: none;
+    border-radius: 50px; /* Pill shape */
+    padding: 15px 50px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hand-cursor {
+    max-width: 50px;
+}
+
+
+
+.panels-container-final {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex: 1;
+}
+
+.final-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* --- Page 7 & 12: Final Question Styles --- */
+.final-question-layout {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex: 1;
+}
+
+.bus-info-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.final-question-standing {
+    font-size: 1.2rem;
+    color: #bde452;
+}
+
+.final-question-options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.selected-correct {
+    background-color: #38a169;
+}
+
+.selected-incorrect {
+    background-color: #e53e3e;
+}
+
+.feedback-box {
+    margin-top: 1rem;
+    background-color: rgba(255,255,255,0.1);
+    padding: 1rem;
+    border-radius: 10px;
+    width: 100%;
+}
+
+.feedback-box-correct {
+    color: #38a169;
+}
+
+
+
+.activity-complete-header {
+    color: #f3a953;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-text {
+    font-size: 1.5rem;
+    margin: 1rem 0;
+}
+
+.highlight-orange {
+    color: #f3a953;
+}
+
+
+.highlight {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(243, 169, 83, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 20px rgba(243, 169, 83, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(243, 169, 83, 0);
+    }
+}

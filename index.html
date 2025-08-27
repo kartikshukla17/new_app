@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparing Quantities - React</title>
+    <!-- Include the application stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!--
+      Root element for the React application.  All of the UI will be
+      rendered into this container.  The element is intentionally
+      empty at load time because the dynamic markup will be created
+      via JavaScript using React.createElement.  A separate
+      ``app-container`` div will be injected inside the root so the
+      entire interface can be uniformly scaled like a single image.
+    -->
+    <div id="root"></div>
+
+    <!--
+      Custom miniature React implementation.  The PRD explicitly
+      forbids build tools and external dependencies, so we supply a
+      minimal subset of the React API (createElement, useState,
+      useCallback and a render function) implemented in plain
+      JavaScript.  This file defines global ``React`` and ``ReactDOM``
+      objects compatible with the usage in app.js.
+    -->
+    <!-- <script src="mini-react.js"></script> -->
+    <script src="js/_a1.js"></script>
+    <script src="js/_a2.js"></script>
+    <script src="js/_a3.js"></script>
+    <script src="js/_a4.js"></script>
+    <script src="js/_a5.js"></script>
+    <script src="js/_a6.js"></script>
+    <script src="js/_a7.js"></script>
+    <script src="js/_a8.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/gridpositions.js"></script>
+    <script src="js/app.js"></script>
+
+    <!--
+      Text and configuration data.  All of the strings displayed by
+      the UI live in ``data.js`` so they can be easily edited or
+      translated.  The ``AppText`` constant defined in that file is
+      referenced from within app.js.
+    -->
+    <script src="data.js"></script>
+
+    <!--
+      Main application logic.  This script defines the App component
+      along with event handlers and scaling behaviour.  The file
+      relies on ``mini-react.js`` for its miniature React API and on
+      ``data.js`` for the page content.
+    -->
+    <script src="app.js"></script>
+</body>
+</html>
